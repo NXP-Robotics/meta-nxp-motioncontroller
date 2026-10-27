@@ -30,6 +30,7 @@ IMAGE_INSTALL:append = " \
 
 IMAGE_INSTALL:append = " \
 	canfestival \
+	canopenlinux \ 
 	libmodbus \
 	modbus-simulator \
 "

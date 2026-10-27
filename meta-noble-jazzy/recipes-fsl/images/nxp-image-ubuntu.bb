@@ -3,6 +3,7 @@ require nxp-image-ubuntu-base.bb
 
 IMAGE_INSTALL:append = " \
 	canfestival \
+	canopenlinux \ 
 	libmodbus \
 	modbus-simulator \
 "
