@@ -39,6 +39,7 @@ ROS2_PACKAGES += " \
 # Added ROS2 packages for SLAM and Navigation
 ROS2_PACKAGES += " \
     ros-${ROS2_DISTRO}-nav2-* ros-${ROS2_DISTRO}-cartographer-* ros-${ROS2_DISTRO}-rtabmap-* \
+    ros-${ROS2_DISTRO}-foxglove-bridge ros-${ROS2_DISTRO}-foxglove-msgs ros-${ROS2_DISTRO}-camera-* \
 "
 
 ADD_ROS_PACKAGES ?= "${ROS2_PACKAGES}"

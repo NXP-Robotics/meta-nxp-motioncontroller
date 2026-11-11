@@ -1,8 +1,7 @@
 NXP Linux Yocto Project for “Cerebellum” (aka motion controller) of Humandoid Robot PoC (Proof of Concept)
 ===============================================================
 
-This README contains instructions for setting up a Yocto build
-for the PoC release image.
+This README contains instructions for setting up a Yocto build for the PoC release image. You must carefully review the GrayVIP documentation before starting this PoC. Otherwise, you are likely to encounter numerous build and runtime errors.
 
 Install the `repo` utility
 --------------------------
@@ -22,7 +21,7 @@ Download the Yocto Project BSP for S32N7x
 ```
 $ mkdir motioncontroller
 $ cd motioncontroller
-$ repo init -u https://github.com/nxp-auto/grayvip-manifests -b release/GrayVIP-1.0.6.4 -m default.xml
+$ repo init -u https://github.com/nxp-auto/grayvip-manifests -b release/GrayVIP-1.0.8.1 -m default.xml
 $ repo sync
 ```
 
@@ -88,7 +87,7 @@ MobaXterm can be used to connect to the target board via SSH, and start RVIZ2 re
 $ source /opt/ros/humble/setup.sh
 $ ros2 run rviz2 rviz2
 ```
-And for several motor control communication protocols, you can refer to online documentation, Modbus https://docs.nxp.com/bundle/REALTIMEEDGEUG/page/topics/protocols/modbus.html, for Canopen https://canfestival.org/doc.
+And for several motor control communication protocols, you can refer to online documentation, for Modbus https://docs.nxp.com/bundle/REALTIMEEDGEUG/page/topics/protocols/modbus.html, for Canopen (canfestival) https://canfestival.org/doc and Canopencanopenlinux https://canopennode.github.io/CANopenNode/index.html.
 
 
 Notice
