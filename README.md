@@ -21,7 +21,7 @@ Download the Yocto Project BSP for S32N7x
 ```
 $ mkdir motioncontroller
 $ cd motioncontroller
-$ repo init -u https://github.com/nxp-auto/grayvip-manifests -b release/GrayVIP-1.0.8.1 -m default.xml
+$ repo init -u https://github.com/nxp-auto/grayvip-manifests -b release/GrayVIP-1.0.8.0 -m default.xml
 $ repo sync
 ```
 
