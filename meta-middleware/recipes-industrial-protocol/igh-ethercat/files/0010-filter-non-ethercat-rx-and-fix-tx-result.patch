@@ -1,0 +1,39 @@
+--- a/devices/nxp_userspace/usm_main.c
++++ b/devices/nxp_userspace/usm_main.c
+@@ -277,11 +277,15 @@
+ 
+ static int ec_usm_device_xmit(ec_usm_device_t *dev, struct sk_buff *skb)
+ {
+-    size_t len = skb->len;
+     int ret = 0;
+ 
+     ret = us_drv_send(dev->us_dev, skb->data, skb->len, 0);
+-    return (ret == len) ? NETDEV_TX_OK : NETDEV_TX_BUSY;
++    /*
++     * The NXP userspace drivers return the number of transmitted packets,
++     * not the number of transmitted bytes.  This path submits one packet at
++     * a time, so a positive return value means that the frame was queued.
++     */
++    return (ret > 0) ? NETDEV_TX_OK : NETDEV_TX_BUSY;
+ }
+ 
+ /** Polls the device.
+@@ -302,6 +306,18 @@
+         rx_buf = dev->rx_buf[rx_idx];
+         rx_len = dev->rx_lens[i];
+ 
++        /*
++         * A switch-connected ENETC port also receives ordinary broadcast and
++         * multicast traffic.  ecdev_receive() expects an EtherCAT Ethernet
++         * frame and interprets bytes 14/15 as the EtherCAT frame header, so
++         * passing IPv4/ARP/NXP diagnostic frames to it produces false
++         * "CORRUPTED" reports and may disturb datagram matching.
++         */
++        if (rx_len < ETH_HLEN ||
++                rx_buf[12] != (ETH_P_ETHERCAT >> 8) ||
++                rx_buf[13] != (ETH_P_ETHERCAT & 0xff))
++            continue;
++
+         ecdev_receive(dev->ecdev, rx_buf, rx_len);
+     }
+ 

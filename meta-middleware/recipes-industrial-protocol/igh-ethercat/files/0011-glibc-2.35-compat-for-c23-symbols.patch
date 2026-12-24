@@ -1,0 +1,78 @@
+From 8a3da2a566c76443676ee4090e21e2cb0879e742 Mon Sep 17 00:00:00 2001
+From: NXP Motion Controller Integration <noreply@nxp.com>
+Date: Thu, 20 Nov 2026 20:40:00 +0900
+Subject: [PATCH] master: add glibc 2.35 compatibility for C23 symbols
+
+The supplied prebuilt libus_drv.a was compiled against glibc 2.38 or
+newer and refers to the C23 entry points.  GrayVIP 1.0.6.4 targets
+Ubuntu 22.04 with glibc 2.35, which does not export those symbols.
+
+Provide compatibility wrappers using the equivalent pre-C23 interfaces.
+The only semantic difference is that glibc 2.35 does not recognize the
+C23 0b/0B binary prefix for base-0 conversions.
+
+Upstream-Status: Inappropriate [prebuilt library compatibility]
+Signed-off-by: NXP Motion Controller Integration <noreply@nxp.com>
+---
+ master/Makefile.am      |  1 +
+ master/glibc_compat.c   | 36 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 master/glibc_compat.c
+
+diff --git a/master/Makefile.am b/master/Makefile.am
+index 8e02ee1..9eb935d 100644
+--- a/master/Makefile.am
++++ b/master/Makefile.am
+@@ -109,6 +109,7 @@ libethercat_master_la_SOURCES = \
+ 	flag.c \
+ 	fmmu_config.c \
+ 	foe_request.c \
++	glibc_compat.c \
+ 	fsm_change.c \
+ 	fsm_coe.c \
+ 	fsm_eoe.c \
+diff --git a/master/glibc_compat.c b/master/glibc_compat.c
+new file mode 100644
+index 0000000..b1bc957
+--- /dev/null
++++ b/master/glibc_compat.c
+@@ -0,0 +1,36 @@
++/* Compatibility for a prebuilt libus_drv.a produced with glibc >= 2.38. */
++
++#include <stdarg.h>
++#include <stdio.h>
++#include <stdlib.h>
++
++long int __isoc23_strtol(const char *restrict nptr,
++                         char **restrict endptr, int base)
++{
++    return strtol(nptr, endptr, base);
++}
++
++unsigned long int __isoc23_strtoul(const char *restrict nptr,
++                                   char **restrict endptr, int base)
++{
++    return strtoul(nptr, endptr, base);
++}
++
++unsigned long long int __isoc23_strtoull(const char *restrict nptr,
++                                         char **restrict endptr, int base)
++{
++    return strtoull(nptr, endptr, base);
++}
++
++int __isoc23_sscanf(const char *restrict str,
++                    const char *restrict format, ...)
++{
++    int ret;
++    va_list ap;
++
++    va_start(ap, format);
++    ret = vsscanf(str, format, ap);
++    va_end(ap);
++
++    return ret;
++}
+-- 
+2.34.1
+

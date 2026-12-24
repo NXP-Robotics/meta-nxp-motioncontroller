@@ -1,0 +1,40 @@
+From 247b877f6076095769777bf0b9d56a9c04247684 Mon Sep 17 00:00:00 2001
+From: EtherCAT Porting Team <ethercat-porting@local>
+Date: Sat, 25 Oct 2026 21:55:00 -0700
+Subject: [PATCH] arm64: dts: s32n79: add ENETC4 EtherCAT PCI child node
+
+Describe the PCI-enumerated ENETC4 pseudo-MAC so enetc_pci_uio receives the
+same internal 2.5 Gbit/s fixed-link firmware data used by the previously
+validated BSP project.
+
+Signed-off-by: EtherCAT Porting Team <ethercat-porting@local>
+---
+ dts/s32n79-hw-partition-1.1.5.dtsi | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/dts/s32n79-hw-partition-1.1.5.dtsi b/dts/s32n79-hw-partition-1.1.5.dtsi
+index c2b865de..5d42baba 100644
+--- a/dts/s32n79-hw-partition-1.1.5.dtsi
++++ b/dts/s32n79-hw-partition-1.1.5.dtsi
+@@ -275,6 +275,18 @@
+ 
+ &netc_iep18 {
+ 	status = "okay";
++
++	/* EtherCAT: ENETC4 UIO node for IgH EtherCAT master (Native mode) */
++	enetc_uio: ethernet@0,0 {
++		compatible = "pci1131,e101";
++		reg = <0x00000000 0 0 0 0>;
++		phy-mode = "internal";
++
++		fixed-link {
++			speed = <2500>;
++			full-duplex;
++		};
++	};
+ };
+ 
+ &mru_msi_controller {
+-- 
+2.43.0
+

@@ -1,0 +1,3 @@
+# 1 = enable PREEMPT_RT
+# 0 = disable PREEMPT_RT
+NXP_PREEMPT_RT_ENABLE = "1"

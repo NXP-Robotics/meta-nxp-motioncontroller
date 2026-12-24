@@ -25,6 +25,8 @@ $ repo init -u https://github.com/nxp-auto/grayvip-manifests -b release/GrayVIP-
 $ repo sync
 ```
 
+And then, git clone this repo to _Your Yocto Project Path/sources/_
+
 Create a _new_ build folder
 ---------------------------
 
@@ -89,6 +91,21 @@ $ ros2 run rviz2 rviz2
 ```
 And for several motor control communication protocols, you can refer to online documentation, for Modbus https://docs.nxp.com/bundle/REALTIMEEDGEUG/page/topics/protocols/modbus.html, for Canopen (canfestival) https://canfestival.org/doc and Canopencanopenlinux https://canopennode.github.io/CANopenNode/index.html.
 
+If you wants to confirm the etherCAT IgH function, follow the steps:<br/>
+1.  Prepare the etherCAT environment
+```
+bash /usr/sbin/prepare_ethercat.sh
+```
+2.  Use ethercat_userspace slaves to scan the slave connected to master device
+```
+export ECAT_MAIN_DEV='enetc4@0000:00:00.0'
+
+ethercat_master &
+
+sleep 2
+
+ethercat_userspace slaves
+```
 
 Notice
 ---------------
@@ -108,6 +125,14 @@ $ openssl passwd -1 ab123
 Then return value is "$1$FP6PEJWC$e7l2p4w5ek4XDRRrdAwIo/" from terminal, write this value in local.conf
 ```
 APTGET_ADD_USERS:append = " user1:\$1\$FP6PEJWC\$e7l2p4w5ek4XDRRrdAwIo/:${USER_SHELL_BASH}"
+```
+
+We enable the Preempt RT Linux in order to improve to performance of etherCAT IgH master. 
+If you don't need it and want a default linux, edit the file  
+sources/meta-nxp-motioncontroller/meta-middleware/recipes-industrial-protocol/igh-ethercat/preempt-rt-switch.inc
+
+```
+NXP_PREEMPT_RT_ENABLE = "0"
 ```
 
 **Important: if the value contain "$", it should escape with "\\$".**
